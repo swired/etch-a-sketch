@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>etch-a-sketch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="gridButton">grid size</button>
+    <div class=container>
+    </div>
+
+    <script>
+        /*
+        Add a button on the top of the screen that will send the user a 
+        popup asking for the number of squares per side for the new grid.
+        Once entered, the existing grid should be removed, and a new grid
+        should be generated in the same total space as before (e.g., 960px wide)
+        so that you’ve got a new sketch pad. 
+
+        Falta hacer que no cambie el tamanio
+        */
+
+        const gridButton = document.querySelector("#gridButton");
+        gridButton.addEventListener("click", () => {
+            let gridSize = Number(prompt("enter a value for a square grid size"));
+            gridSize = Math.min(gridSize,100);
+            deleteGrid();
+            makeGrid(gridSize);
+        })
+
+        function hover(item){
+            item.setAttribute("style","background: black")
+        }
+
+        function makeGrid(squareSize){
+            const container = document.querySelector(".container");
+            for (columnIndex = 0; columnIndex < squareSize; columnIndex++){
+                const column = document.createElement("div");
+                column.classList.toggle("column");
+                for (rowIndex = 0; rowIndex < squareSize; rowIndex++){
+                    const item = document.createElement("div");
+                    item.classList.toggle("item");
+                    column.appendChild(item);
+                    item.addEventListener("mouseenter", () => hover(item));
+                }
+            container.appendChild(column);
+            }
+        }
+        
+        function deleteGrid(){
+            const container = document.querySelector(".container");
+            const columns = document.querySelectorAll(".column");
+            const columnsArray = Array.from(columns);
+            for(const c of columnsArray){
+                container.removeChild(c);
+            }
+        }
+
+    </script>
+</body>
+</html>
